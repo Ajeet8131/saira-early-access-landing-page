@@ -133,6 +133,6 @@ Client-side validation is a convenience only, so your backend should:
 ## Accessibility notes
 
 - Semantic landmarks, a skip link and a single `h1` with an ordered heading hierarchy.
-- Every input has a visible `<label>`. Radio groups use `<fieldset>`/`<legend>`. Errors are connected with `aria-describedby` and `aria-invalid`.
+- Every input and dropdown has a visible `<label>`. Errors are connected with `aria-describedby` and `aria-invalid`.
 - On a failed submit, focus moves to an error summary whose links jump to each field. Loading and success are announced through live regions and focus management.
 - Inputs use 16 px text (no iOS zoom on focus), tap targets are at least 48 px, colour contrast is WCAG AA, and `prefers-reduced-motion` turns off all animation.

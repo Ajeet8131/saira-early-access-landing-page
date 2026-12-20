@@ -347,25 +347,31 @@
               <p class="field-error" id="city-error"></p>
             </div>
 
-            <fieldset class="field" id="lookingFor-group" aria-describedby="lookingFor-error">
-              <legend>What are you looking for? <span class="req" aria-hidden="true">*</span></legend>
-              <div class="choice-grid">
-                <label class="choice"><input type="radio" name="lookingFor" value="dating" required><span>Dating</span></label>
-                <label class="choice"><input type="radio" name="lookingFor" value="serious_relationship"><span>Serious Relationship</span></label>
-                <label class="choice"><input type="radio" name="lookingFor" value="friendship"><span>Friendship</span></label>
-                <label class="choice"><input type="radio" name="lookingFor" value="open_to_exploring"><span>Open to Exploring</span></label>
+            <div class="field">
+              <label for="lookingFor">What are you looking for? <span class="req" aria-hidden="true">*</span></label>
+              <div class="select-wrap">
+                <select id="lookingFor" name="lookingFor" required aria-describedby="lookingFor-error">
+                  <option value="">Select an option</option>
+                  <option value="dating">Dating</option>
+                  <option value="serious_relationship">Serious Relationship</option>
+                  <option value="friendship">Friendship</option>
+                  <option value="open_to_exploring">Open to Exploring</option>
+                </select>
               </div>
               <p class="field-error" id="lookingFor-error"></p>
-            </fieldset>
+            </div>
 
-            <fieldset class="field">
-              <legend>Would you be interested in trying SAIRA? <span class="optional">(optional)</span></legend>
-              <div class="choice-grid choice-grid-3">
-                <label class="choice"><input type="radio" name="interestLevel" value="definitely"><span>Definitely</span></label>
-                <label class="choice"><input type="radio" name="interestLevel" value="maybe"><span>Maybe</span></label>
-                <label class="choice"><input type="radio" name="interestLevel" value="not_sure"><span>Not Sure</span></label>
+            <div class="field">
+              <label for="interestLevel">Would you be interested in trying SAIRA? <span class="optional">(optional)</span></label>
+              <div class="select-wrap">
+                <select id="interestLevel" name="interestLevel">
+                  <option value="">Select an option</option>
+                  <option value="definitely">Definitely</option>
+                  <option value="maybe">Maybe</option>
+                  <option value="not_sure">Not Sure</option>
+                </select>
               </div>
-            </fieldset>
+            </div>
 
             <div class="field field-check">
               <label class="check">

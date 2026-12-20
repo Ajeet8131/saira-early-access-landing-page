@@ -51,8 +51,8 @@
       check: function () { return form.city.value ? "" : "Please select your city."; }
     },
     lookingFor: {
-      focus: function () { return form.querySelector('input[name="lookingFor"]'); },
-      check: function () { return form.querySelector('input[name="lookingFor"]:checked') ? "" : "Please choose what you're looking for."; }
+      focus: function () { return form.lookingFor; },
+      check: function () { return form.lookingFor.value ? "" : "Please choose what you're looking for."; }
     },
     ageConfirmed: {
       focus: function () { return form.ageConfirmed; },
@@ -79,13 +79,9 @@
     wrap.classList.toggle("has-error", !!message);
 
     // Mark the actual controls invalid for assistive tech
-    var controls = name === "lookingFor"
-      ? form.querySelectorAll('input[name="lookingFor"]')
-      : [form[name]];
-    Array.prototype.forEach.call(controls, function (c) {
-      if (message) c.setAttribute("aria-invalid", "true");
-      else c.removeAttribute("aria-invalid");
-    });
+    var control = form[name];
+    if (message) control.setAttribute("aria-invalid", "true");
+    else control.removeAttribute("aria-invalid");
   }
 
   function validateField(name) {
@@ -167,13 +163,12 @@
   }
 
   function buildPayload() {
-    var interest = form.querySelector('input[name="interestLevel"]:checked');
     return {
       fullName: form.fullName.value.trim().replace(/\s+/g, " "),
       email: form.email.value.trim().toLowerCase(),
       city: form.city.value,
-      lookingFor: form.querySelector('input[name="lookingFor"]:checked').value,
-      interestLevel: interest ? interest.value : null,
+      lookingFor: form.lookingFor.value,
+      interestLevel: form.interestLevel.value || null,
       ageConfirmed21Plus: form.ageConfirmed.checked,
       consent: {
         given: form.consent.checked,
